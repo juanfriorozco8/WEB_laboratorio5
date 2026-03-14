@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BulletinBoard — Lab 5</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">BulletinBoard</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" id="nav-home" onclick="showView('home')">Home</button>
+        <button class="nav-btn" id="nav-create" onclick="showView('create')">+ New Post</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="view-home" class="view active">
+    <div class="page-hero">
+      <h1>Latest Posts</h1>
+      <p class="hero-sub">Browse and search the community board</p>
+    </div>
+
+    <div class="search-bar-wrap">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search posts..."
+          oninput="handleSearch(this.value)"
+        />
+        <button class="clear-btn" id="clear-btn" onclick="clearSearch()" style="display:none">✕</button>
+      </div>
+    </div>
+
+    <div class="state-container" id="state-idle">
+      <div class="state-card idle-card">
+        <span class="state-icon">◈</span>
+        <p>Ready to load posts.<br/>Click below to start.</p>
+        <button class="btn btn-primary" onclick="loadPosts()">Load Posts</button>
+      </div>
+    </div>
+
+    <div class="state-container" id="state-loading" style="display:none">
+      <div class="state-card">
+        <div class="spinner"></div>
+        <p class="state-label">Loading posts…</p>
+      </div>
+    </div>
+
+    <div class="state-container" id="state-empty" style="display:none">
+      <div class="state-card">
+        <span class="state-icon">⊘</span>
+        <p>No posts found for <strong id="empty-query"></strong>.</p>
+        <button class="btn btn-secondary" onclick="clearSearch()">Clear search</button>
+      </div>
+    </div>
+
+    <div class="state-container" id="state-error" style="display:none">
+      <div class="state-card error-card">
+        <span class="state-icon">⚠</span>
+        <p id="error-msg">Something went wrong.</p>
+        <button class="btn btn-primary" onclick="retryLoad()">↺ Retry</button>
+      </div>
+    </div>
+
+    <div id="state-success" style="display:none">
+      <div class="posts-meta" id="posts-meta"></div>
+      <div class="posts-grid" id="posts-grid"></div>
+    </div>
+
+  </main>
+
+  <main id="view-create" class="view" style="display:none">
+    <div class="page-hero">
+      <h1>New Post</h1>
+      <p class="hero-sub">Share something with the board</p>
+    </div>
+
+    <div class="form-wrap">
+      <div id="form-idle">
+        <div class="form-card">
+          <div class="field-group">
+            <label for="post-title">Title</label>
+            <input type="text" id="post-title" placeholder="Give your post a title…" maxlength="120" />
+          </div>
+          <div class="field-group">
+            <label for="post-body">Body</label>
+            <textarea id="post-body" placeholder="What's on your mind?" rows="5" maxlength="500"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="post-tags">Tags <span class="hint">(comma-separated)</span></label>
+            <input type="text" id="post-tags" placeholder="tech, news, ideas" />
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-ghost" onclick="showView('home')">Cancel</button>
+            <button class="btn btn-primary" onclick="submitPost()">Publish →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="form-loading" style="display:none">
+        <div class="state-card">
+          <div class="spinner"></div>
+          <p class="state-label">Publishing your post…</p>
+        </div>
+      </div>
+
+      <div id="form-success" style="display:none">
+        <div class="state-card success-card">
+          <span class="state-icon success-icon">✓</span>
+          <p>Post published successfully!</p>
+          <div id="form-success-preview" class="success-preview"></div>
+          <div class="form-actions" style="justify-content:center; margin-top:1.5rem">
+            <button class="btn btn-ghost" onclick="resetForm()">Write Another</button>
+            <button class="btn btn-primary" onclick="showView('home')">Back to Home</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="form-error" style="display:none">
+        <div class="state-card error-card">
+          <span class="state-icon">⚠</span>
+          <p id="form-error-msg">Failed to publish post.</p>
+          <button class="btn btn-primary" onclick="resetFormError()">↺ Try Again</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>UVG — Sistemas y Tecnologías Web · Laboratorio 5 · 2026</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
