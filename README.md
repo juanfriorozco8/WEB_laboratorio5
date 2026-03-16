@@ -5,6 +5,8 @@
 **Semestre:** 1, 2026  
 **Docente:** Marlon Fuentes
 
+Juan Francisco Orozco Mijangos (24647)
+
 ---
 
 ## Descripción
@@ -40,18 +42,13 @@ No requiere instalación ni dependencias.
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/TU_USUARIO/lab5-bulletinboard.git
-   cd lab5-bulletinboard
+   git clone https://github.com/juanfriorozco8/WEB_laboratorio5.git
+   cd WEB_laboratorio5
    ```
 
-2. Abre `index.html` directamente en tu navegador, **o** usa un servidor local:
-   ```bash
-   # Python 3
-   python3 -m http.server 8080
-   # Luego visita: http://localhost:8080
-   ```
+2. Abre `index.html` directamente en tu navegador.
 
-3. Para la versión desplegada visita: `https://TU_USUARIO.github.io/lab5-bulletinboard/`
+3. Para la versión desplegada visita: `https://juanfriorozco8.github.io/WEB_laboratorio5
 
 ---
 
