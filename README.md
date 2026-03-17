@@ -48,7 +48,7 @@ No requiere instalación ni dependencias.
 
 2. Abre `index.html` directamente en tu navegador.
 
-3. Para la versión desplegada visita: `https://juanfriorozco8.github.io/WEB_laboratorio5
+3. Para la versión desplegada visita: https://juanfriorozco8.github.io/WEB_laboratorio5
 
 ---
 
